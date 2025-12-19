@@ -1,20 +1,31 @@
 #pragma once
 
-#define RGB_MATRIX_LED_COUNT 54
-#define RGB_MATRIX_DEFAULT_SPD 127
+/// Are these needed?
+// #define RGB_MATRIX_LED_COUNT 54
+// #define RGB_MATRIX_DEFAULT_SPD 127
+// #define RGB_MATRIX_LED_FLUSH_LIMIT 16
+// #define RGB_MATRIX_DEFAULT_SAT 77
+// #define RGB_MATRIX_DEFAULT_VAL 86
+// #define RGB_MATRIX_SPLIT { 27, 27 }
+// #define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_ALPHAS_MODS
+
 #define RGB_MATRIX_TIMEOUT 180000 // 3 minutes // 300000 = 5 minutes
-#define RGB_MATRIX_LED_FLUSH_LIMIT 16
-#define RGB_MATRIX_DEFAULT_SAT 77
-#define RGB_MATRIX_DEFAULT_VAL 86
-#define RGB_MATRIX_SPLIT { 27, 27 }
-#define SPLIT_TRANSPORT_MIRROR
-#define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_ALPHAS_MODS
 #define ENABLE_RGB_MATRIX_SOLID_REACTIVE
 #define RGB_DISABLE_WHEN_USB_SUSPENDED
 #define RGB_TRIGGER_ON_KEYDOWN
 
-#define RP2040_BOOTLOADER_DOUBLE_TAP_RESET
 
+// Do I need this from the original?
+// #define SPLIT_TRANSPORT_MIRROR
+// Or do I need this?
+// #define SPLIT_LAYER_STATE_ENABLE
+
+
+// Defined in base keyboard.
+// #define RP2040_BOOTLOADER_DOUBLE_TAP_RESET
+
+// Synchronize activity timestamps between each side of the split, allowing
+// activity timeouts to occur.
 #define SPLIT_ACTIVITY_ENABLE
 
 #define SPLIT_POINTING_ENABLE
@@ -46,8 +57,8 @@
 
 /* Select hand configuration */
 
-//#define MASTER_LEFT
-#define MASTER_RIGHT
+#define MASTER_LEFT
+// #define MASTER_RIGHT
 // #define EE_HANDS
 
 // Customized by markstos
@@ -55,6 +66,8 @@
 #define TAPPING_TERM_PER_KEY
 // used for Tapping Term on thumb keys
 #define TAPPING_TERM_THUMB 125
+// used for tapping term on space
+#define TAPPING_TERM_SPC 40
 
 // If you press a dual-role key, press another key, and then release the
 // dual-role key, all within the tapping term, by default the dual-role key
@@ -62,11 +75,11 @@
 // enabled, the dual-role key will perform its hold action instead.
 #define HOLD_ON_OTHER_KEY_PRESS
 
-// markstos: prevent keydown and keyup from firing on different layers
-#define PREVENT_STUCK_MODIFER
+// The below is now default: https://github.com/qmk/qmk_firmware/pull/3107
+// #define PREVENT_STUCK_MODIFER
 
 // When enabled, typing a mod-tap plus second within term will register as the mod-combo
-// Ref: https://beta.docs.qmk.fm/using-qmk/software-features/tap_hold#permissive-hold
+// Ref: docs.qmk.fm/tap_hold#permissive-hold
 #define PERMISSIVE_HOLD
 
 #define COMBO_COUNT 2
@@ -79,3 +92,16 @@
 // I want a relatively low timeout, so if I accidentally type "Shift", I can pause just briefly and move on.
 #define ONESHOT_TAP_TOGGLE 3  /* Tapping this number of times holds the key until tapped once again. */
 #define ONESHOT_TIMEOUT 2000  /* Time (in ms) before the one shot key is released */
+
+// Custom "adjust" layer style for _FUNC layer
+#define TRI_LAYER_LOWER_LAYER  1
+#define TRI_LAYER_UPPER_LAYER  2
+#define TRI_LAYER_ADJUST_LAYER 4
+
+
+// Add support for KC_LNUM (num lock only when depressed)
+#define LOCKING_SUPPORT_ENABLE
+#define LOCKING_RESYNC_ENABLE
+
+#define MOONLIGHT  SD_NOTE(_E5), SD_NOTE(_CS2), ED_NOTE(_GS4), SD_NOTE(_CS5), SD_NOTE(_GS2),  SD_NOTE(_GS4), SD_NOTE(_CS5),
+#define STARTUP_SONG SONG(MOONLIGHT)

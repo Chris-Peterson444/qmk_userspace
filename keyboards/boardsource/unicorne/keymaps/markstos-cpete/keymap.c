@@ -15,8 +15,8 @@ enum custom_keycodes {
     DEFAULT = SAFE_RANGE,
     LOWER,
     RAISE,
-    FUNC,
     MOUSE,
+    FUNC,
 };
 
 enum combos {
@@ -43,20 +43,22 @@ combo_t key_combos[COMBO_COUNT] = {
 #define _QWERTY 0
 #define _LOWER  1
 #define _RAISE  2
-#define _FUNC   3
-#define _MOUSE  4
+#define _MOUSE  3
+#define _FUNC   4
 #define _SHORTCUT  5
 
 // For _QWERTY layer
-#define GUI_ENT  GUI_T(KC_ENT)
-#define LOW_TAB  LT(_LOWER, KC_TAB)
-#define MOU_GUI  LT(_MOUSE, KC_LGUI)
+// #define GUI_ENT  GUI_T(KC_ENT)
+// #define LOW_SPC  LT(_LOWER, KC_SPC)
+// #define RSE_BSP  LT(_RAISE, KC_BSPC)
+// #define MO_LOW MO(_LOWER)
+#define MO_LOW TL_LOWR
+#define RSE_BSP  LT(_RAISE, KC_BSPC)
 #define OSL_FUN  OSL(_FUNC)
 #define OSM_AGR  OSM(MOD_RALT)
 #define OSM_ALT  OSM(MOD_LALT)
 #define OSM_CTL  OSM(MOD_LCTL)
 #define OSM_SFT  OSM(MOD_LSFT)
-#define RSE_BSP  LT(_RAISE, KC_BSPC)
 
 // For _RAISE layer
 #define CTL_ESC  LCTL_T(KC_ESC)
@@ -65,76 +67,80 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [_QWERTY] = LAYOUT_split_3x6_3( \
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-       KC_TAB,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                     KC_Y    ,KC_U    ,KC_I    ,KC_O    ,KC_P    ,KC_DEL  ,
+       KC_TAB,    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                     KC_Y    ,KC_U    ,KC_I    ,KC_O    ,KC_P    ,KC_BSPC,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
- OSM(MOD_LALT),   KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                     KC_H    ,KC_J    ,KC_K    ,KC_L    ,KC_QUOT ,OSM_AGR ,
+       KC_LCTL,   KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                     KC_H    ,KC_J    ,KC_K    ,KC_L    ,KC_SCLN ,KC_QUOT,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
- OSM(MOD_LSFT),   KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                     KC_N    ,KC_M    ,KC_COMM ,KC_DOT  ,KC_SLSH ,OSL_FUN ,
+       KC_LSFT,   KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                     KC_N    ,KC_M    ,KC_COMM ,KC_DOT  ,KC_SLSH ,QK_GESC,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                         OSM_CTL, GUI_ENT, LOW_TAB,    RSE_BSP ,KC_SPC  ,OSM_SFT
+                                         KC_LGUI, MO_LOW, KC_SPC,        KC_ENT,RSE_BSP, OSM_SFT
                                       //`--------------------------'  `--------------------------'
   ),
 
 [_LOWER] = LAYOUT_split_3x6_3( \
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-      _______, KC_EXLM, KC_AT,  KC_HASH, KC_DLR,  KC_PERC,                      KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, _______ ,
+      _______, KC_EXLM, KC_AT,  KC_HASH, KC_DLR,  KC_PERC,                      KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_BSPC ,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, KC_1,    KC_2,   KC_3,    KC_4,    KC_5,                         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    _______ ,
+      KC_LCTL, KC_1,    KC_2,   KC_3,    KC_4,    KC_5,                         KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_COLN,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, XXXXXXX , KC_TILD,KC_GRV, KC_LBRC, KC_LCBR,                       KC_RCBR, KC_RBRC, KC_COMM,KC_DOT,  KC_SLSH, _______ ,
+    MO(_MOUSE), XXXXXXX, KC_TILD, KC_GRV, KC_LBRC, KC_LCBR,                   KC_RCBR, KC_RBRC, KC_COMM,KC_DOT,  KC_SLSH, _______ ,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          KC_TRNS,  KC_TRNS, LOWER,    KC_TRNS, KC_TRNS, KC_COLON
+                                         KC_LALT,  KC_TRNS, KC_TRNS,    KC_TRNS, TL_UPPR, KC_COLON
                                       //`--------------------------'  `--------------------------'
   ),
 
 [_RAISE] = LAYOUT_split_3x6_3( \
+
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-      _______, KC_DEL , XXXXXXX, KC_UNDS, KC_PLUS, KC_PGUP,                      XXXXXXX, XXXXXXX, XXXXXXX, KC_BSLS, KC_PIPE,_______ ,
+      KC_GRV, KC_DEL , KC_BSPC, KC_LBRC, KC_RBRC, XXXXXXX,                      XXXXXXX, XXXXXXX, XXXXXXX, KC_BSLS, KC_PIPE, KC_DEL ,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, KC_HOME, KC_END , KC_MINS, KC_EQL , KC_PGDN,                      KC_LEFT, KC_DOWN, KC_UP  , KC_RGHT, KC_APP ,_______ ,
+      KC_LCTL, XXXXXXX, XXXXXXX, KC_LPRN, KC_RPRN, KC_HOME,                    KC_LEFT, KC_DOWN, KC_UP  , KC_RGHT, KC_COLN, KC_PIPE,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, KC_LT  , KC_GT  , KC_COPY, KC_PSTE, KC_SCLN,                      KC_MPLY, KC_MPRV, KC_MNXT, KC_VOLD, KC_VOLU,_______ ,
+     KC_LSFT, KC_LT  , KC_GT,   KC_LCBR, KC_RCBR,  KC_END,                      KC_PLUS, KC_MINS, KC_EQL, KC_TILDE, KC_SLSH, KC_BSLS ,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          CTL_ESC, KC_TRNS, XXXXXXX,    RAISE  , KC_TRNS, KC_TRNS\
+                                          KC_LALT, KC_TRNS, KC_SPC,    XXXXXXX, KC_TRNS, KC_TRNS
                                       //`--------------------------'  `--------------------------'
   ),
 
+[_MOUSE] = LAYOUT_split_3x6_3( \
+  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
+      KC_TAB, XXXXXXX, XXXXXXX, MS_BTN3, KC_APP, XXXXXXX,                       XXXXXXX, KC_LBRC, KC_RBRC, XXXXXXX, XXXXXXX, KC_MINS,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_LALT, KC_LNUM, XXXXXXX, MS_BTN2, MS_BTN1, KC_PGUP,                     XXXXXXX, KC_LPRN, KC_RPRN, XXXXXXX, XXXXXXX, KC_PIPE,
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      KC_TRNS, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_PGDN,                     XXXXXXX, KC_LCBR, KC_RCBR, KC_TILDE, KC_SLSH, XXXXXXX,
+  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
+                                          XXXXXXX, KC_TRNS, XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX
+                                      //`--------------------------'  `--------------------------'
+    ),
+
 [_FUNC] = LAYOUT_split_3x6_3( \
+  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
+      _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX , XXXXXXX,                    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,  KC_F11 , KC_F12 ,
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
       _______, KC_F1  , KC_F2  , KC_F3   , KC_F4 ,  KC_F5 ,                     KC_F6   , KC_F7  , KC_F8  , KC_F9  , KC_F10 ,_______ ,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, KC_F11 , KC_F12 , XXXXXXX, XXXXXXX, XXXXXXX,                     XXXXXXX , XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,_______ ,
-  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
       _______, KC_CAPS, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      RGB_TOG, XXXXXXX, XXXXXXX, XXXXXXX, QK_BOOT,XXXXXXX ,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          XXXXXXX, XXXXXXX, XXXXXXX,    XXXXXXX, FUNC   , XXXXXXX
-                                      //`--------------------------'  `--------------------------'
+                                          XXXXXXX, KC_TRNS, XXXXXXX,    XXXXXXX, KC_TRNS, XXXXXXX
                                       //`--------------------------'  `--------------------------'
   ),
 
-// There's no keybinding to activate the mouse layer yet!
-[_MOUSE] = LAYOUT_split_3x6_3( \
-  //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-      _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                     XXXXXXX, KC_MS_L, KC_MS_U, KC_MS_D, KC_MS_R, _______,\
-  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                     XXXXXXX, KC_BTN1, KC_BTN2, XXXXXXX, XXXXXXX, _______,\
-  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, XXXXXXX, XXXXXXX,XXXXXXX, XXXXXXX, XXXXXXX,                      XXXXXXX, KC_APP,  XXXXXXX, XXXXXXX, XXXXXXX, _______,\
-  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          KC_TRNS, KC_TRNS, KC_TRNS,    KC_TRNS, KC_TRNS, KC_TRNS\
-                                      //`--------------------------'  `--------------------------'
-  ),
 
 };
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-      case LT(_RAISE, KC_BSPC):
+      // case LT(_RAISE, KC_BSPC):
+      //       return TAPPING_TERM_THUMB;
+      case RSE_BSP:
             return TAPPING_TERM_THUMB;
-      case LT(_LOWER, KC_TAB):
+      case RAISE:
             return TAPPING_TERM_THUMB;
-      case LT(_MOUSE, KC_LGUI):
+      case MO_LOW:
             return TAPPING_TERM_THUMB;
+      // case LT(_MOUSE, KC_LGUI):
+      //       return TAPPING_TERM_THUMB;
       case LT(_SHORTCUT, OSM_SFT):
             return TAPPING_TERM_THUMB;
       default:
